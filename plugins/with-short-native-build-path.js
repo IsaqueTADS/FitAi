@@ -12,8 +12,8 @@ const OBJECT_PATH_PROPERTY = {
 const MARKER = 'shortNativeBuildDirectory';
 const ANCHOR = 'apply plugin: "expo-root-project"';
 
-const GRADLE_SNIPPET = `if (System.getProperty('os.name').toLowerCase().contains('windows')) {
-  def ${MARKER} = new File(System.getProperty('user.home'), ".cxx/\${rootProject.name}")
+const createGradleSnippet = (projectName) => `if (System.getProperty('os.name').toLowerCase().contains('windows')) {
+  def ${MARKER} = new File(System.getProperty('user.home'), ".cxx/${projectName}")
   subprojects { subproject ->
     ['com.android.application', 'com.android.library'].each { pluginId ->
       subproject.plugins.withId(pluginId) {
@@ -51,7 +51,7 @@ function withShortStagingDirectory(config) {
 
     gradleConfig.modResults.contents = contents.replace(
       ANCHOR,
-      () => `${GRADLE_SNIPPET}\n${ANCHOR}`,
+      () => `${createGradleSnippet(config.slug)}\n${ANCHOR}`,
     );
 
     return gradleConfig;
