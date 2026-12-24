@@ -1,0 +1,16 @@
+{
+  "cli": {
+    "version": ">=28.5.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "environment": "preview",
+      "node": "24.14.0",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api-apptreinos.isaque.dev.br"
+      }
+    }
+  }
+}
