@@ -16,6 +16,14 @@ npm install
 npm start
 ```
 
+## Build para testar no celular
+
+```bash
+npx eas-cli build -p android -e preview
+```
+
+Gera um APK no EAS, ligado à API de produção, com link para instalar no Android.
+
 ## Estrutura
 
 | Caminho | Conteúdo |
@@ -24,4 +32,22 @@ npm start
 | `src/components/ui` | componentes base do design system |
 | `src/components` | componentes compostos do app |
 | `src/global.css` | design tokens |
-| `docs` | documentação da API |
+| `src/hooks` | dados da API e estado das telas |
+| `src/lib` | cliente da API, autenticação, chat e formatação |
+| `docs` | documentação da API e decisões sobre o app |
+
+## Telas
+
+| Rota | Tela |
+|---|---|
+| `/login` | login com Google |
+| `/onboarding` | primeira conversa com a IA, para quem ainda não tem treino |
+| `/` | início, com o treino do dia e a consistência da semana |
+| `/plan` | plano de treino ativo |
+| `/stats` | evolução |
+| `/profile` | perfil |
+| `/chat` | chat com a IA, aberto pelo botão central |
+| `/train-data` | edição dos dados físicos |
+| `/workout-plans` | todos os planos |
+| `/workout-plans/[workoutPlanId]` | um plano |
+| `/workout-plans/[workoutPlanId]/days/[workoutDayId]` | treino de um dia |
