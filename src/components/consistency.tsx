@@ -44,7 +44,7 @@ function ConsistencySquare({
 }
 
 function ConsistencyWeek({ className, ...props }: CardProps) {
-  return <Card className={cn('flex-row justify-between', className)} {...props} />;
+  return <Card className={cn('flex-row justify-between gap-0', className)} {...props} />;
 }
 
 function ConsistencyDay({ className, ...props }: ConsistencyViewProps) {

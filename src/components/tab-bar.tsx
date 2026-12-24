@@ -12,7 +12,7 @@ function TabBar({ className, ...props }: ComponentProps<typeof View>) {
     <View
       accessibilityRole="tablist"
       className={cn(
-        'flex-row items-center justify-center gap-6 rounded-t-2xl border border-border bg-background px-6 pt-4 pb-safe-offset-4',
+        'flex-row items-center rounded-t-2xl border border-border bg-background px-6 pt-4 pb-safe-offset-4',
         className,
       )}
       {...props}
@@ -26,7 +26,7 @@ function TabBarItem({ className, isFocused = false, ...props }: TabBarItemProps)
       <Pressable
         accessibilityRole="tab"
         accessibilityState={{ selected: isFocused }}
-        className={cn('size-12 items-center justify-center active:opacity-70', className)}
+        className={cn('size-12 items-center px-3 active:opacity-70', className)}
         {...props}
       />
     </TextClassContext>
